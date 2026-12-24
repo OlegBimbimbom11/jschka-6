@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Online Shopping v6.0 — Каталог, банк и панель администратора</title>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Online Shopping <span class="version">v6.0</span></h1>
+
+    <!-- Навигация по разделам -->
+    <nav class="buttons nav">
+      <button type="button" id="nav-catalog" class="active">Каталог</button>
+      <button type="button" id="nav-cart">Корзина</button>
+      <button type="button" id="nav-account">Личный кабинет</button>
+      <button type="button" id="nav-bank" hidden>Банк</button>
+      <button type="button" id="nav-history" hidden>История заказов</button>
+      <button type="button" id="nav-admin-products" hidden>Товары</button>
+      <button type="button" id="nav-admin-categories" hidden>Категории</button>
+      <button type="button" id="nav-admin-orders" hidden>Заказы</button>
+      <button type="button" id="nav-admin-analytics" hidden>Аналитика</button>
+      <span id="nav-user-status">Гость</span>
+    </nav>
+
+    <!-- ===== Раздел: каталог ===== -->
+    <div id="section-catalog">
+      <h2>Каталог товаров</h2>
+
+      <!-- Категории -->
+      <div class="buttons" id="category-buttons"></div>
+
+      <!-- Поиск и фильтр по цене -->
+      <div class="row">
+        <label>Поиск: <input type="text" id="search-input" placeholder="Название товара"></label>
+        <label>Цена от: <input type="text" id="min-price" inputmode="decimal"></label>
+        <label>до: <input type="text" id="max-price" inputmode="decimal"></label>
+      </div>
+      <div class="buttons">
+        <button type="button" id="btn-apply">Применить</button>
+        <button type="button" id="btn-reset">Сбросить фильтры</button>
+      </div>
+      <p id="filter-message" class="message"></p>
+
+      <!-- Сортировка -->
+      <div class="buttons">
+        <button type="button" id="btn-asc">По возрастанию</button>
+        <button type="button" id="btn-desc">По убыванию</button>
+      </div>
+
+      <p id="counter"></p>
+      <div id="catalog"></div>
+
+      <!-- Информация о товаре -->
+      <section class="block">
+        <h3>Информация о товаре</h3>
+        <div class="row">
+          <label>ID товара: <input type="text" id="details-id" inputmode="numeric"></label>
+          <button type="button" id="btn-details">Подробнее</button>
+        </div>
+        <p id="details-info">Товар не выбран</p>
+        <button type="button" id="btn-add">Добавить в корзину</button>
+        <p id="details-message" class="message"></p>
+      </section>
+    </div>
+
+    <!-- ===== Раздел: корзина и оформление ===== -->
+    <div id="section-cart" hidden>
+      <h2>Корзина</h2>
+      <div id="cart-list"></div>
+      <p id="cart-summary"></p>
+      <div class="row">
+        <label>ID позиции: <input type="text" id="cart-id" inputmode="numeric"></label>
+        <button type="button" id="btn-minus">−</button>
+        <button type="button" id="btn-plus">+</button>
+        <button type="button" id="btn-remove">Удалить</button>
+        <button type="button" id="btn-clear">Очистить корзину</button>
+      </div>
+      <p id="cart-message" class="message"></p>
+
+      <div class="buttons">
+        <button type="button" id="btn-checkout">Оформить заказ</button>
+        <button type="button" id="btn-go-login" hidden>Перейти ко входу</button>
+      </div>
+      <p id="checkout-message" class="message"></p>
+
+      <!-- Форма оформления заказа -->
+      <form id="checkout-form" class="block" novalidate hidden>
+        <h3>Оформление заказа</h3>
+        <div id="checkout-items"></div>
+        <p id="checkout-total"></p>
+
+        <div class="field">
+          <label for="recipient-name">Имя получателя</label>
+          <input type="text" id="recipient-name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="delivery-address">Адрес доставки </label>
+          <input type="text" id="delivery-address" placeholder="Тестовая, 67" autocomplete="off">
+        </div>
+        <fieldset class="field">
+          <legend>Способ оплаты</legend>
+          <label class="radio"><input type="radio" name="payment" value="Debit"> Debit</label>
+          <label class="radio"><input type="radio" name="payment" value="Credit"> Credit</label>
+        </fieldset>
+
+        <div class="buttons">
+          <button type="submit">Подтвердить заказ</button>
+          <button type="button" id="btn-back">Назад в корзину</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== Раздел: личный кабинет ===== -->
+    <div id="section-account" hidden>
+      <h2>Личный кабинет</h2>
+
+      <!-- Гость: регистрация и вход -->
+<div id="guest-box">
+  <div class="register-row">
+    <div class="register-manual">
+      <h3>Регистрация</h3>
+        <form id="register-form" novalidate>
+        <div class="field">
+          <label for="reg-name">Имя</label>
+          <input type="text" id="reg-name" required />
+        </div>
+        <div class="field">
+          <label for="reg-email">Email</label>
+          <input type="email" id="reg-email" required />
+        </div>
+        <button type="submit">Зарегистрироваться</button>
+        <p id="register-message" class="message"></p>
+      </form>
+    </div>
+
+    <div class="register-google">
+      <h3>Или через Google</h3>
+      <div id="google-btn-container"></div>
+      <p id="google-message" class="message"></p>
+    </div>
+  </div>
+
+        <form id="login-form" class="block" novalidate>
+          <h3>Вход</h3>
+          <div class="field">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" autocomplete="off">
+          </div>
+          <button type="submit">Войти</button>
+          <p id="login-message" class="message"></p>
+        </form>
+      </div>
+
+      <!-- Вошедший пользователь -->
+      <div id="user-box" hidden>
+        <p id="user-info"></p>
+        <p id="user-orders-count"></p>
+        <button type="button" id="btn-logout">Выйти</button>
+      </div>
+
+      <section class="block">
+        <h3>Режим администратора</h3>
+        <button type="button" id="btn-admin-toggle">Режим администратора</button>
+        <p id="admin-mode-message" class="message"></p>
+      </section>
+    </div>
+
+    <!-- ===== Раздел: банк ===== -->
+    <div id="section-bank" hidden>
+      <h2>Банк</h2>
+      <p id="bank-guest-note" class="message error"></p>
+      <button type="button" id="btn-bank-login" hidden>Перейти ко входу</button>
+
+      <div class="bank-grid">
+        <section class="block bank-card" id="debit-box">
+          <h3>Debit Account</h3>
+          <p id="debit-balance"></p>
+          <form id="topup-form" novalidate>
+            <div class="field">
+              <label for="topup-amount">Сумма пополнения, ₽</label>
+              <input type="text" id="topup-amount" inputmode="numeric" autocomplete="off">
+            </div>
+            <button type="submit">Пополнить</button>
+            <p id="topup-message" class="message"></p>
+          </form>
+        </section>
+
+        <section class="block bank-card" id="credit-box">
+          <h3>Credit Account</h3>
+          <p id="credit-info"></p>
+          <form id="borrow-form" novalidate>
+            <div class="field">
+              <label for="borrow-amount">Сумма перевода Credit → Debit, ₽</label>
+              <input type="text" id="borrow-amount" inputmode="numeric" autocomplete="off">
+            </div>
+            <button type="submit">Credit → Debit</button>
+            <p id="borrow-message" class="message"></p>
+          </form>
+          <form id="repay-form" novalidate>
+            <div class="field">
+              <label for="repay-amount">Сумма погашения Debit → Credit, ₽</label>
+              <input type="text" id="repay-amount" inputmode="numeric" autocomplete="off">
+            </div>
+            <button type="submit">Debit → Credit</button>
+            <p id="repay-message" class="message"></p>
+          </form>
+        </section>
+      </div>
+
+      <section class="block">
+        <h3>Заказы</h3>
+        <p id="bank-orders"></p>
+      </section>
+
+      <section class="block">
+        <h3>История операций</h3>
+        <div id="bank-history"></div>
+      </section>
+    </div>
+
+    <!-- ===== Раздел: история заказов ===== -->
+    <div id="section-history" hidden>
+      <h2>История заказов</h2>
+      <p id="history-message" class="message"></p>
+      <div id="history-list"></div>
+    </div>
+
+    <!-- ===== Раздел: администратор, товары ===== -->
+    <div id="section-admin-products" hidden>
+      <h2>Администратор: товары</h2>
+      <p id="admin-products-count"></p>
+      <div class="table-wrap"><div id="admin-products-table"></div></div>
+      <p id="admin-products-message" class="message"></p>
+
+      <form id="product-form" class="block" novalidate>
+        <h3>Добавить или изменить товар</h3>
+        <div class="field">
+          <label for="product-id">ID товара для изменения (пусто — новый товар)</label>
+          <input type="text" id="product-id" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="product-name">Название</label>
+          <input type="text" id="product-name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="product-category">Категория</label>
+          <select id="product-category"></select>
+        </div>
+        <div class="field">
+          <label for="product-price">Цена, ₽</label>
+          <input type="text" id="product-price" inputmode="numeric" autocomplete="off">
+        </div>
+        <div class="buttons">
+          <button type="submit">Сохранить</button>
+          <button type="button" id="btn-product-reset">Очистить форму</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== Раздел: администратор, категории ===== -->
+    <div id="section-admin-categories" hidden>
+      <h2>Администратор: категории</h2>
+      <div id="admin-categories-list"></div>
+      <p id="admin-categories-message" class="message"></p>
+
+      <form id="category-form" class="block" novalidate>
+        <h3 id="category-form-title">Добавить категорию</h3>
+        <div class="field">
+          <label for="category-name">Название категории</label>
+          <input type="text" id="category-name" autocomplete="off">
+        </div>
+        <div class="buttons">
+          <button type="submit" id="btn-category-save">Добавить</button>
+          <button type="button" id="btn-category-cancel" hidden>Отмена</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- ===== Раздел: администратор, заказы ===== -->
+    <div id="section-admin-orders" hidden>
+      <h2>Администратор: заказы</h2>
+      <div class="row">
+        <label>Оплата:
+          <select id="order-paid-filter">
+            <option value="all">Все</option>
+            <option value="paid">Оплаченные</option>
+            <option value="unpaid">Неоплаченные</option>
+          </select>
+        </label>
+        <label>Стадия:
+          <select id="order-stage-filter">
+            <option value="all">Все стадии</option>
+            <option value="NEW">NEW</option>
+            <option value="PROCESSING">PROCESSING</option>
+            <option value="SHIPPED">SHIPPED</option>
+            <option value="COMPLETED">COMPLETED</option>
+          </select>
+        </label>
+      </div>
+      <p id="admin-orders-message" class="message"></p>
+      <div id="admin-orders-list"></div>
+    </div>
+
+    <!-- ===== Раздел: администратор, аналитика ===== -->
+    <div id="section-admin-analytics" hidden>
+      <h2>Администратор: аналитика</h2>
+      <p id="analytics-message" class="message"></p>
+      <div id="analytics-summary"></div>
+      <section class="block">
+        <h3>Популярные товары</h3>
+        <div id="analytics-top"></div>
+      </section>
+    </div>
+
+    <p id="storage-message" class="message"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

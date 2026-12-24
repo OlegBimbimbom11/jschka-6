@@ -1,0 +1,373 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px 16px;
+  font-family: Arial, sans-serif;
+  background: #000000;
+  color: #f5f5f5;
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px;
+  background: #121212;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+}
+
+h1 {
+  margin: 0;
+}
+
+h2 {
+  margin-top: 4px;
+  font-weight: normal;
+  color: #a3a3a3;
+}
+
+h3 {
+  margin: 0 0 12px;
+  color: #c4b5fd;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #a3a3a3;
+}
+
+input {
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #1c1c1c;
+  color: #f5f5f5;
+}
+
+input:focus {
+  outline: none;
+  border-color: #8b5cf6;
+}
+
+#search-input {
+  width: 190px;
+}
+
+#min-price,
+#max-price {
+  width: 100px;
+}
+
+#details-id,
+#cart-id {
+  width: 80px;
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 15px;
+  border: 1px solid #8b5cf6;
+  border-radius: 20px;
+  background: transparent;
+  color: #c4b5fd;
+  cursor: pointer;
+}
+
+button.active {
+  background: #8b5cf6;
+  color: #ffffff;
+}
+
+button:hover {
+  box-shadow: 0 0 8px #8b5cf6;
+}
+
+#counter {
+  font-weight: bold;
+}
+
+#catalog,
+#cart-list {
+  white-space: pre-line; /* сохраняет переносы строк из textContent */
+  overflow-wrap: anywhere;
+  line-height: 2;
+}
+
+#cart-summary {
+  font-weight: bold;
+}
+
+.block {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #2a2a2a;
+}
+
+.message {
+  min-height: 1.4em;
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.message.error {
+  color: #f87171;
+}
+
+.message.ok {
+  color: #4ade80;
+}
+
+/* ===== v3.0: разделы, формы, заказы ===== */
+[hidden] {
+  display: none !important;
+}
+
+.version {
+  font-size: 14px;
+  color: #8b5cf6;
+  vertical-align: middle;
+}
+
+/* v6.0: выравнивание текста по центру */
+.nav {
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  border: none;
+  color: #a3a3a3;
+}
+
+.field input[type="text"],
+.field input[type="email"] {
+  width: 100%;
+  max-width: 360px;
+}
+
+fieldset.field legend {
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+label.radio {
+  display: inline-flex;
+  margin-right: 16px;
+  color: #f5f5f5;
+}
+
+#checkout-items,
+#history-list,
+#user-info {
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+#checkout-total {
+  font-weight: bold;
+}
+
+.order {
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  background: #1a1a1a;
+}
+
+.nav {
+  margin-top: 14px;
+}
+
+/* ===== Google Sign-In справа от регистрации ===== */
+.register-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.register-manual {
+  flex: 1 1 320px;
+}
+
+.register-google {
+  flex: 0 1 260px;
+  padding-left: 24px;
+  border-left: 1px solid #2a2a2a;
+}
+
+@media (max-width: 640px) {
+  .register-google {
+    padding-left: 0;
+    border-left: none;
+    border-top: 1px solid #2a2a2a;
+    padding-top: 16px;
+    flex-basis: 100%;
+  }
+}
+
+/* ===== v4.0: банк ===== */
+.bank-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bank-card {
+  flex: 1 1 300px;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #2a2a2a;
+  border-radius: 12px;
+  background: #1a1a1a;
+}
+
+#debit-balance,
+#credit-info,
+#bank-orders,
+#bank-history {
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+#debit-balance {
+  font-weight: bold;
+}
+
+.order button {
+  display: block;
+  margin-top: 10px;
+}
+
+.bank-card form {
+  margin-bottom: 18px;
+}
+/* v5.0: панель администратора */
+select {
+  padding: 8px 10px;
+  font-size: 15px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  background: #1c1c1c;
+  color: #f5f5f5;
+}
+
+select:focus {
+  outline: none;
+  border-color: #8b5cf6;
+}
+
+.field select {
+  width: 100%;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #2a2a2a;
+  text-align: left;
+  vertical-align: middle;
+}
+
+th {
+  font-weight: normal;
+  color: #c4b5fd;
+}
+
+td button {
+  margin: 2px 4px 2px 0;
+  padding: 4px 10px;
+  font-size: 13px;
+}
+
+.row-archived td {
+  color: #737373;
+}
+
+.category-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+#admin-orders-list,
+#analytics-summary,
+#analytics-top {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+.stage-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stage-row button {
+  margin-top: 0;
+}
+
+/* v5.0: перенос длинных названий без пробелов */
+#details-info,
+#details-message,
+#history-list,
+.message,
+td {
+  overflow-wrap: anywhere;
+}
+
+/*v6.0: оформление кнопки гость */
+#nav-user-status {
+  margin-left: auto;
+  padding: 6px 12px;
+  font-size: 14px;
+  color: #a3a3a3;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 16px;
+}
